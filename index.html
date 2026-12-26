@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<title>Приложение №1 для Газовщика</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #FF7A00;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image: radial-gradient(1100px 520px at 50% -140px, #1e293b 0%, #0f172a 62%);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color-scheme: dark;
+  }
+
+  p, li, h1, h2 { overflow-wrap: anywhere; }
+
+  .wrap {
+    width: 100%;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 5vw, 2rem) clamp(2rem, 6vw, 3.5rem);
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 34rem;
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+    color: #cbd5e1;
+  }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 26rem;
+    min-height: max(56px, 3.5rem);
+    padding: 0.75rem 1.25rem;
+    border-radius: 1rem;
+    font-size: clamp(1.05rem, 3.8vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: #1a1206;
+    box-shadow: 0 6px 20px rgba(255, 122, 0, 0.25);
+  }
+
+  .btn-primary:hover { background-color: #ff8a1f; }
+  .btn-primary:active { background-color: #e56e00; }
+
+  .meta {
+    margin: 0;
+    font-size: clamp(0.85rem, 2.6vw, 0.95rem);
+    color: var(--muted);
+  }
+
+  .card {
+    margin-top: clamp(1.25rem, 4vw, 2rem);
+    padding: clamp(1.1rem, 4vw, 1.75rem);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.1rem;
+    scroll-margin-top: 1rem;
+  }
+
+  h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.25rem, 4.4vw, 1.6rem);
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .card p { margin: 0; color: #cbd5e1; }
+  .card p + p { margin-top: 0.7rem; }
+
+  ol.steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  ol.steps li {
+    counter-increment: step;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  ol.steps li::before {
+    content: counter(step);
+    flex: 0 0 auto;
+    width: 1.85rem;
+    height: 1.85rem;
+    margin-top: 0.05rem;
+    border-radius: 999px;
+    background-color: var(--accent);
+    color: #1a1206;
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  ol.steps li > span {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .hint {
+    display: block;
+    margin-top: 0.35rem;
+    color: #94a3b8;
+    font-size: 0.92em;
+    line-height: 1.45;
+  }
+
+  .card p.note {
+    margin: 1.5rem 0 0;
+    padding: 0.9rem 1rem;
+    border-radius: 0.8rem;
+    background-color: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-left: 4px solid #facc15;
+    color: #fde68a;
+    font-size: 0.98rem;
+  }
+
+  .note strong { color: #fef3c7; }
+
+  ul.about {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  ul.about li {
+    position: relative;
+    padding-left: 1.15rem;
+    color: #cbd5e1;
+  }
+
+  ul.about li::before {
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.58em;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 999px;
+    background-color: var(--accent);
+  }
+
+  ul.about strong { color: #ffffff; }
+
+  details.about-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(1.25rem, 4.4vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  details.about-details summary::-webkit-details-marker { display: none; }
+
+  details.about-details summary::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-right: 0.3rem;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+
+  details.about-details[open] summary::after { transform: rotate(225deg); }
+
+  details.about-details[open] summary { margin-bottom: 0.9rem; }
+
+  details.about-details summary:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 4px;
+    border-radius: 0.4rem;
+  }
+
+  footer {
+    margin-top: clamp(1.75rem, 6vw, 2.5rem);
+    text-align: center;
+    color: #64748b;
+    font-size: clamp(0.78rem, 2.4vw, 0.85rem);
+  }
+
+  footer p { margin: 0; }
+
+  footer a {
+    color: #94a3b8;
+    text-decoration: none;
+  }
+
+  footer a:hover { color: #cbd5e1; }
+
+  footer a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+    border-radius: 0.2rem;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Замер</h1>
+      <p class="lead">Приложение для Газовщиков КЦ №2-3</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="app-v1.0.0-9.apk">Скачать приложение</a>
+        <p class="meta">APK, ~42 МБ · Android 8.0+ · версия 1.0.0-9</p>
+      </div>
+    </section>
+
+    <section class="card" id="install">
+      <h2>Как установить</h2>
+      <ol class="steps">
+        <li><span>Нажмите «Скачать приложение».</span></li>
+        <li><span>Дождитесь окончания загрузки файла.</span></li>
+        <li><span>Разрешите установку из неизвестных источников, если система попросит.<span class="hint">Приложение абсолютно безопасно. Это стандартное предупреждение Android — система блокирует любые файлы вне магазинов Google Play и App Store.</span></span></li>
+        <li><span>Нажмите «Установить».</span></li>
+      </ol>
+      <p class="note">Если при установке появляется сообщение <strong>«Пакет недействителен (например, повреждён)»</strong> — удалите старую версию приложения и установите его заново.</p>
+    </section>
+
+    <section class="card">
+      <h2>Обновления</h2>
+      <p>Новая версия устанавливается поверх старой — удалять приложение не нужно. Все введённые замеры, черновики, замечания и настройки сохраняются.</p>
+    </section>
+
+    <section class="card">
+      <details class="about-details">
+        <summary>О приложении</summary>
+        <ul class="about">
+        <li><strong>Первый запуск.</strong> При первом запуске приложения или первом использовании функции «Самостоятельный замер» система запросит разрешение на использование микрофона. Это необходимое условие для корректной работы функции голосового ввода. Микрофон включается исключительно на период записи замера и распознаёт только числа в диапазоне 0–99 и команду «стоп замер».</li>
+        <li><strong>Режимы 2К и 3К.</strong> Первый запуск на телефоне сопровождается выбором меню: «2 Коксовый» или «3 Коксовый». Выбор запоминается, данные режимов не смешиваются. После выбора вернуться в прежний режим будет невозможно.</li>
+        <li><strong>Что умеет.</strong> Приложение ведёт подсчёт температурных замеров по вертикалам коксовой батареи. Цифры вводятся крупными кнопками, как на кнопочном телефоне, итог пересчитывается сразу.</li>
+        <li><strong>Голосовой ввод без интернета.</strong> Кнопка «Самостоятельный замер» позволяет производить замер единолично: речь распознаётся прямо на телефоне, без подключения к сети, звук никуда не передаётся. Приложение понимает числа от 0 до 99. Для нулевого значения (00) следует произносить «ноль-ноль». Распознавание останавливается по команде «стоп замер». Что произошло, подсказывают звуковые сигналы. Числа длиннее двух цифр не записываются.</li>
+        <li><strong>Режимы «Рабочая» и «Консерва».</strong> Перед выбором стороны замера МС или КС стоит убедиться в правильности выбора режима работы батареи — «Консерва» или «Рабочая». Выбранный режим запоминается до следующего раза.</li>
+        <li><strong>Замечания по смене.</strong> Общий список замечаний по смене: своё замечание автор видит сразу, а остальные — в ближайший синк в 06:00 или 18:00 (в зависимости от текущего времени). Своё замечание можно удалить, чужое пропадает после нажатия кнопки «Устранено». Списки синхронизируются между телефонами: при наличии сети изменения расходятся сами, без сети ждут в очереди и уходят, когда связь появится. К замечанию можно приложить голосовую запись длительностью до 2 минут.</li>
+        <li><strong>Данные сохраняются.</strong> Замеры, черновики, настройки и замечания хранятся на самом телефоне и переживают закрытие приложения и обновление. Перед замером следует указать дату, смену и бригаду для дальнейшего сохранения замера с актуальными данными. Дата синхронизируется с датой устройства, поля смены и бригады заполняются один раз и сохраняют значения до следующего изменения. Сохранённые замеры просматриваются по датам, редактируются и удаляются по одной или все сразу.</li>
+        <li><strong>Паузы по батареям.</strong> В меню замечаний по смене есть строка «Паузы». Значения в ней общие для всех бригад. Изменения значений актуализируются мгновенно на всех телефонах с появлением интернета. Если сети интернет нет, правка сохранится на телефоне и уйдёт остальным, когда появится сеть.</li>
+        <li><strong>Техкарта.</strong> Пункт «Техкарта» в главном меню — справочник по коксовой батарее. Раздел находится в разработке, данные могут не соответствовать вашей батарее.</li>
+      </ul>
+      </details>
+    </section>
+
+    <section class="card">
+      <details class="about-details">
+        <summary>Главное</summary>
+        <p>Главная благодарность для меня будет активное использование вами приложения и, по возможности, обратная связь в виде багов, недоработок и улучшений функционала.</p>
+      </details>
+    </section>
+
+    <footer>
+      <p><a href="https://vk.ru/alchevsk" target="_blank" rel="noopener noreferrer">Created by Chubar</a></p>
+    </footer>
+  </main>
+</body>
+</html>
